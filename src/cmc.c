@@ -1,6 +1,6 @@
 /**
  * @file cmc.c
- * @brief Main compiler for Chasm
+ * @brief Main compiler file for Chasm
  */
 
 #include <stdio.h>
