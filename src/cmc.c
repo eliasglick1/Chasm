@@ -30,6 +30,7 @@ int main(int argc, char* argv[]) {
         unsigned short tokenF = 0;
         for (int i = 1; i < argc; i++) {
             if (strcmp(argv[i], "--tokens") == 0 || strcmp(argv[i], "-t") == 0) tokenF = 1;
+            else if (strcmp(argv[i], '--help') == 0 || strcmp(argv[i], "-h") == 0) handleExit(USAGEREQ, EMPTY_STR, NO_ROWCOL_GIVEN, 0, EMPTY_STR);
             else if (argv[i][0] == '-') handleExit(USAGEREQ, EMPTY_STR, NO_ROWCOL_GIVEN, 0, EMPTY_STR);
             else filename = argv[i];
         }

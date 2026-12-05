@@ -1,0 +1,5 @@
+# Normalize line endings for ordinary text files
+* text=auto
+
+# Test inputs are byte exact, so don't convert
+tests/chasm/*.cm -text
