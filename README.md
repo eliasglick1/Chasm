@@ -105,7 +105,7 @@ To build on Windows, you need MSYS2 with `mingw32-make`, with `C:\msys64\usr\bin
 Running `cmc` with no arguments currently gives this output:
 
 ```
-cmc [--tokens|-t] <file.cm>
+cmc [--tokens|-t|--help|-h] <file.cm>
 ```
 
 The arguments in the usage output are detailed below.
@@ -113,6 +113,10 @@ The arguments in the usage output are detailed below.
 ### --tokens / -t
 
 `--tokens` or `-t` both print the token output of the lexed file.
+
+### --help / -h
+
+Outputs the usage requirements as above.
 
 ### file.cm
 
