@@ -4,5 +4,4 @@ x  // c
 // Expected output:
 // x Identifier
 // NEWLINE Newline
-// NEWLINE Newline
-// EOF Non-Source
+// Error.0000
