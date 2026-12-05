@@ -103,11 +103,20 @@ To build on Windows, you need MSYS2 with `mingw32-make`, with `C:\msys64\usr\bin
 ## Usage
 
 Running `cmc` with no arguments currently gives this output:
+
 ```
-cmc <file.cm>
+cmc [--tokens|-t] <file.cm>
 ```
 
-This, for now, only prints every token with a success message. This type of output will soon be condensed into a `--tokens` flag.
+The arguments in the usage output are detailed below.
+
+### --tokens / -t
+
+`--tokens` or `-t` both print the token output of the lexed file.
+
+### file.cm
+
+The file that is to be run by `cmc`.
 
 ## Project Structure
 
