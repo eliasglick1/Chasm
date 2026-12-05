@@ -26,23 +26,32 @@ static void getFirstNUL(size_t* r, size_t* c, const char* buf, long fz) {
 
 int main(int argc, char* argv[]) {
     if (argc > 1) {
-        #define FILENAME argv[1]
+        const char* filename = "";
+        unsigned short tokenF = 0;
+        for (int i = 1; i < argc; i++) {
+            if (strcmp(argv[i], "--tokens") == 0 || strcmp(argv[i], "-t") == 0) tokenF = 1;
+            else if (argv[i][0] == '-') handleExit(USAGEREQ, EMPTY_STR, NO_ROWCOL_GIVEN, 0, EMPTY_STR);
+            else filename = argv[i];
+        }
+
         ERRNO_RESET;
-        FILE* fp = fopen(FILENAME, "rb");
+        FILE* fp;
+        if (filename[0] != '\0') { fp = fopen(filename, "rb"); }
+        else { handleExit(USAGEREQ, EMPTY_STR, NO_ROWCOL_GIVEN, 0, EMPTY_STR); }
         if (!fp) {
             switch (errno) {
                 case ENOENT:
-                    handleExit(FILE_NOT_FOUND_ERROR, FILENAME, NO_ROWCOL_GIVEN, errno, EMPTY_STR);
+                    handleExit(FILE_NOT_FOUND_ERROR, filename, NO_ROWCOL_GIVEN, errno, EMPTY_STR);
                 case EACCES:
-                    handleExit(FILE_PERMISSIONS_DENIED_ERROR, FILENAME, NO_ROWCOL_GIVEN, errno, EMPTY_STR);
+                    handleExit(FILE_PERMISSIONS_DENIED_ERROR, filename, NO_ROWCOL_GIVEN, errno, EMPTY_STR);
                 case EINTR:
                     handleExit(CALL_INTERRUPTED_ERROR, EMPTY_STR, NO_ROWCOL_GIVEN, errno, EMPTY_STR);
                 case ENFILE:
                     handleExit(MAX_OPEN_FILES_ERROR, EMPTY_STR, NO_ROWCOL_GIVEN, errno, EMPTY_STR);
                 case ENAMETOOLONG:
-                    handleExit(DIRECTORY_TOO_LONG_ERROR, FILENAME, NO_ROWCOL_GIVEN, errno, EMPTY_STR);
+                    handleExit(DIRECTORY_TOO_LONG_ERROR, filename, NO_ROWCOL_GIVEN, errno, EMPTY_STR);
                 default:
-                    handleExit(UNKNOWN_ERROR, FILENAME, NO_ROWCOL_GIVEN, errno, "error occurred while reading file");
+                    handleExit(UNKNOWN_ERROR, filename, NO_ROWCOL_GIVEN, errno, "error occurred while reading file");
             }
         }
 
@@ -52,17 +61,17 @@ int main(int argc, char* argv[]) {
             fclose(fp);
             switch (LOAD_ERRNO) {
                 case ESPIPE:
-                    handleExit(POSITIONING_FAILED_ERROR, FILENAME, NO_ROWCOL_GIVEN, LOAD_ERRNO, EMPTY_STR);
+                    handleExit(POSITIONING_FAILED_ERROR, filename, NO_ROWCOL_GIVEN, LOAD_ERRNO, EMPTY_STR);
                 case EOVERFLOW:
-                    handleExit(FILE_TOO_LONG_ERROR, FILENAME, NO_ROWCOL_GIVEN, LOAD_ERRNO, EMPTY_STR);
+                    handleExit(FILE_TOO_LONG_ERROR, filename, NO_ROWCOL_GIVEN, LOAD_ERRNO, EMPTY_STR);
                 case EBADF:
-                    handleExit(BAD_FILE_DESCRIPTOR_ERROR, FILENAME, NO_ROWCOL_GIVEN, LOAD_ERRNO, EMPTY_STR);
+                    handleExit(BAD_FILE_DESCRIPTOR_ERROR, filename, NO_ROWCOL_GIVEN, LOAD_ERRNO, EMPTY_STR);
                 case EIO:
                     handleExit(IO_ERROR, EMPTY_STR, NO_ROWCOL_GIVEN, LOAD_ERRNO, EMPTY_STR);
                 case EINTR:
                     handleExit(CALL_INTERRUPTED_ERROR, EMPTY_STR, NO_ROWCOL_GIVEN, LOAD_ERRNO, EMPTY_STR);
                 default:
-                    handleExit(UNKNOWN_ERROR, FILENAME, NO_ROWCOL_GIVEN, LOAD_ERRNO, "error occurred while getting file size");
+                    handleExit(UNKNOWN_ERROR, filename, NO_ROWCOL_GIVEN, LOAD_ERRNO, "error occurred while getting file size");
             }
         }
 
@@ -73,15 +82,15 @@ int main(int argc, char* argv[]) {
             fclose(fp);
             switch (LOAD_ERRNO) {
                 case EBADF:
-                    handleExit(BAD_FILE_DESCRIPTOR_ERROR, FILENAME, NO_ROWCOL_GIVEN, LOAD_ERRNO, EMPTY_STR);
+                    handleExit(BAD_FILE_DESCRIPTOR_ERROR, filename, NO_ROWCOL_GIVEN, LOAD_ERRNO, EMPTY_STR);
                 case EOVERFLOW:
-                    handleExit(FILE_TOO_LONG_ERROR, FILENAME, NO_ROWCOL_GIVEN, LOAD_ERRNO, EMPTY_STR);
+                    handleExit(FILE_TOO_LONG_ERROR, filename, NO_ROWCOL_GIVEN, LOAD_ERRNO, EMPTY_STR);
                 case ESPIPE:
-                    handleExit(POSITIONING_FAILED_ERROR, FILENAME, NO_ROWCOL_GIVEN, LOAD_ERRNO, EMPTY_STR);
+                    handleExit(POSITIONING_FAILED_ERROR, filename, NO_ROWCOL_GIVEN, LOAD_ERRNO, EMPTY_STR);
                 case EINVAL:
-                    handleExit(INVALID_FTELL_ARG_ERROR, FILENAME, NO_ROWCOL_GIVEN, LOAD_ERRNO, EMPTY_STR);
+                    handleExit(INVALID_FTELL_ARG_ERROR, filename, NO_ROWCOL_GIVEN, LOAD_ERRNO, EMPTY_STR);
                 default:
-                    handleExit(UNKNOWN_ERROR, FILENAME, NO_ROWCOL_GIVEN, LOAD_ERRNO, "error occurred while getting file size");
+                    handleExit(UNKNOWN_ERROR, filename, NO_ROWCOL_GIVEN, LOAD_ERRNO, "error occurred while getting file size");
             }
         }
         rewind(fp);
@@ -98,7 +107,7 @@ int main(int argc, char* argv[]) {
                 case EAGAIN:
                     handleExit(UNAVAIL_RESOURCE_ERROR, EMPTY_STR, NO_ROWCOL_GIVEN, LOAD_ERRNO, EMPTY_STR);
                 default:
-                    handleExit(UNKNOWN_ERROR, FILENAME, NO_ROWCOL_GIVEN, LOAD_ERRNO, "error occurred while allocating memory");
+                    handleExit(UNKNOWN_ERROR, filename, NO_ROWCOL_GIVEN, LOAD_ERRNO, "error occurred while allocating memory");
             }
         }
 
@@ -114,15 +123,15 @@ int main(int argc, char* argv[]) {
                 case EAGAIN:
                     handleExit(UNAVAIL_RESOURCE_ERROR, EMPTY_STR, NO_ROWCOL_GIVEN, LOAD_ERRNO, EMPTY_STR);
                 case EBADF:
-                    handleExit(BAD_FILE_DESCRIPTOR_ERROR, FILENAME, NO_ROWCOL_GIVEN, LOAD_ERRNO, EMPTY_STR);
+                    handleExit(BAD_FILE_DESCRIPTOR_ERROR, filename, NO_ROWCOL_GIVEN, LOAD_ERRNO, EMPTY_STR);
                 case EINTR:
                     handleExit(CALL_INTERRUPTED_ERROR, EMPTY_STR, NO_ROWCOL_GIVEN, LOAD_ERRNO, EMPTY_STR);
                 case EIO:
                     handleExit(IO_ERROR, EMPTY_STR, NO_ROWCOL_GIVEN, LOAD_ERRNO, EMPTY_STR);
                 case EOVERFLOW:
-                    handleExit(FILE_TOO_LONG_ERROR, FILENAME, NO_ROWCOL_GIVEN, LOAD_ERRNO, EMPTY_STR);
+                    handleExit(FILE_TOO_LONG_ERROR, filename, NO_ROWCOL_GIVEN, LOAD_ERRNO, EMPTY_STR);
                 default:
-                    handleExit(UNKNOWN_ERROR, FILENAME, NO_ROWCOL_GIVEN, LOAD_ERRNO, "error occurred while reading file into buffer");
+                    handleExit(UNKNOWN_ERROR, filename, NO_ROWCOL_GIVEN, LOAD_ERRNO, "error occurred while reading file into buffer");
             }
         }
 
@@ -136,19 +145,25 @@ int main(int argc, char* argv[]) {
             size_t row, col;
             getFirstNUL(&row, &col, src, fsrcSize);
             free(buf);
-            handleExit(EMBEDDED_NUL_ERROR, FILENAME, row, col, 0, EMPTY_STR);
+            handleExit(EMBEDDED_NUL_ERROR, filename, row, col, 0, EMPTY_STR);
         }
 
         buf[fsize] = '\0';
 
-        Lexer lexer = createLexer(src, FILENAME);
+        Lexer lexer = createLexer(src, filename);
         Token t = nextToken(&lexer);
-        printToken(&t);
-
-        // Print tokens - temporarily automatic
-        while (t.kind != NON_SOURCE) {
-            t = nextToken(&lexer);
+        if (tokenF) {
             printToken(&t);
+
+            // Print tokens with --tokens flag
+            while (t.kind != NON_SOURCE) {
+                t = nextToken(&lexer);
+                printToken(&t);
+            }
+        } else {
+            while (t.kind != NON_SOURCE) {
+                t = nextToken(&lexer);
+            }
         }
 
         free(buf);
