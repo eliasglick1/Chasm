@@ -19,6 +19,7 @@
 #define IS_DOT(c) ((c) == '.')
 #define IS_NUMERIC(c) ((c) >= '0' && (c) <= '9')
 #define IS_SUFFIX(c) ((c) == 'f' || (c) == 'l' || (c) == 's' || (c) == 'z' || (c) == 'u')
+#define IS_PRINTABLE(c) ((c) >= ' ' && (c) <= '~')
 
 // Must be used safely! Do not use at the beginning of a buffer
 #define LOOKBEHIND(lxr, ct) (*(lxr->c - ct))
@@ -680,8 +681,20 @@ Token nextToken(Lexer* lexer) {
         advance(lexer);
     }
 
-    // Nothing was consumed, advance to avoid being stuck in an infinite loop
-    if (lexer->c == start && t.kind == INVALID) advance(lexer);
+    // Nothing was consumed, error with Error.0017
+    if (lexer->c == start && t.kind == INVALID) {
+        // 0 x X X \0 OR %c       \0
+        char buf[5];
+        if (!IS_PRINTABLE((unsigned char)*start)) {
+            snprintf(buf, sizeof(buf), "0x%02X", (unsigned char)*start);
+        } else {
+            snprintf(buf, sizeof(buf), "%c", (unsigned char)*start);
+        }
+        
+        handleExit(BAD_CHARACTER_ERROR, lexer->file, row, col, 0, buf);
+    }
+
+    // Return to avoid warning
     return t;
 }
 
