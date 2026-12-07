@@ -362,23 +362,26 @@ Token nextToken(Lexer* lexer) {
      * .         -> PC_DOT
      * :         -> PC_COLON
      * ~         -> PC_BITNOT
+     * * Note: This (#) will be flagged in the parser if ^^(hashForDoubleCaretDef) is not enabled
+     * #         -> PC_HASHDIRECTIVE
      */
 
     int isPunctuation = 0;
     // Switch the character to see if it is any characters that do not require lookahead
     // All are punctuation, but not all punctuation can be found from the first character, so only these are switched for now
     switch (*start) {
-        case '(': t.typeValue.pc = PC_LPAREN;   isPunctuation = 1;   break;
-        case ')': t.typeValue.pc = PC_RPAREN;   isPunctuation = 1;   break;
-        case '[': t.typeValue.pc = PC_LSQUARE;  isPunctuation = 1;   break;
-        case ']': t.typeValue.pc = PC_RSQUARE;  isPunctuation = 1;   break;
-        case '{': t.typeValue.pc = PC_LBRACE;   isPunctuation = 1;   break;
-        case '}': t.typeValue.pc = PC_RBRACE;   isPunctuation = 1;   break;
-        case ',': t.typeValue.pc = PC_COMMA;    isPunctuation = 1;   break;
-        case ';': t.typeValue.pc = PC_SEMICOLON;isPunctuation = 1;   break;
-        case '.': t.typeValue.pc = PC_DOT;      isPunctuation = 1;   break;
-        case ':': t.typeValue.pc = PC_COLON;    isPunctuation = 1;   break;
-        case '~': t.typeValue.pc = PC_BITNOT;   isPunctuation = 1;   break;
+        case '(': t.typeValue.pc = PC_LPAREN;        isPunctuation = 1; break;
+        case ')': t.typeValue.pc = PC_RPAREN;        isPunctuation = 1; break;
+        case '[': t.typeValue.pc = PC_LSQUARE;       isPunctuation = 1; break;
+        case ']': t.typeValue.pc = PC_RSQUARE;       isPunctuation = 1; break;
+        case '{': t.typeValue.pc = PC_LBRACE;        isPunctuation = 1; break;
+        case '}': t.typeValue.pc = PC_RBRACE;        isPunctuation = 1; break;
+        case ',': t.typeValue.pc = PC_COMMA;         isPunctuation = 1; break;
+        case ';': t.typeValue.pc = PC_SEMICOLON;     isPunctuation = 1; break;
+        case '.': t.typeValue.pc = PC_DOT;           isPunctuation = 1; break;
+        case ':': t.typeValue.pc = PC_COLON;         isPunctuation = 1; break;
+        case '~': t.typeValue.pc = PC_BITNOT;        isPunctuation = 1; break;
+        case '#': t.typeValue.pc = PC_HASHDIRECTIVE; isPunctuation = 1; break;
     }
 
     /**
