@@ -32,7 +32,7 @@ f(1, 2)
 
 /*
     Expected output:
-    1.2 Number (will error in parser due to no float suffix)
+    1.2 Number
     NEWLINE Newline
     0 Number
     NEWLINE Newline
