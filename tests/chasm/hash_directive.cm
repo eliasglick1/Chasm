@@ -10,7 +10,7 @@ x # y
     ) Punctuation
     NEWLINE Newline
     # Punctuation
-    get Identifier
+    get Keyword
     io Identifier
     NEWLINE Newline
     x Identifier
