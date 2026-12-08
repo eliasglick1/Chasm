@@ -18,7 +18,7 @@ define ^int main() {
     define Keyword
     MAX Identifier (macro)
     as Keyword
-    100 Literal
+    100 Number
     NEWLINE Newline
     NEWLINE Newline
     define Keyword
@@ -32,18 +32,18 @@ define ^int main() {
     var Keyword
     a Identifier
     = Punctuation
-    1 Literal
+    1 Number
     ; Punctuation
     NEWLINE Newline
     var Keyword
     b Identifier
     = Punctuation
-    2 Literal
+    2 Number
     ; Punctuation
     NEWLINE Newline
     NEWLINE Newline
     return Keyword
-    0 Literal
+    0 Number
     ; Punctuation
     NEWLINE Newline
     } Punctuation
