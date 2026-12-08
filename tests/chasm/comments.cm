@@ -21,16 +21,20 @@ a //b
     NEWLINE Newline
     tok Identifier
     NEWLINE Newline
+    * Punctuation
+    / Punctuation
     NEWLINE Newline
     a Identifier
-    / Operator
+    / Punctuation
     b Identifier
     NEWLINE Newline
     a Identifier
-    /= Operator
+    /= Punctuation
     b Identifier
     NEWLINE Newline
     a Identifier
+    NEWLINE Newline
+    NEWLINE Newline
     NEWLINE Newline
     NEWLINE Newline
     EOF Non-Source
