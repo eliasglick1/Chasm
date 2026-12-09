@@ -136,7 +136,9 @@ src/
     lexer.h
 tests/
     chasm/
-        ...
+        exp-t/
+            *.tokens.expected
+        *.cm
 ./
     .gitignore
     LICENSE
