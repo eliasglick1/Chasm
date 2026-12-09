@@ -3,3 +3,5 @@
 
 # Test inputs are byte exact, so don't convert
 tests/chasm/*.cm -text
+
+tests/chasm/exp-t/*.tokens.expected -text
