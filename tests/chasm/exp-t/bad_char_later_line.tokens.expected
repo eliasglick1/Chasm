@@ -1,0 +1,15 @@
+[stdout]
+Keyword: define (DEFINE) - 1:1 (6)
+Punctuation: ^ - 1:8 (1)
+Keyword: int (INT) - 1:9 (3)
+Identifier: main - 1:13 (4)
+Punctuation: ( - 1:17 (1)
+Punctuation: ) - 1:18 (1)
+Punctuation: { - 1:20 (1)
+Newline: \n - 1:22 (1)
+Keyword: return (RETURN) - 2:5 (6)
+Number: 0 - 2:12 (1)
+[stderr]
+Error.0017: Found bad character `@` at tests/chasm/bad_char_later_line.cm:2:14
+[exitcode]
+4

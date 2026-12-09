@@ -3,30 +3,3 @@ define ^int main() {
     int hex = 0x1f;
 }
 
-/*
-    Expected output:
-    define Keyword
-    ^ Punctuation
-    int Keyword
-    main Identifier
-    ( Punctuation
-    ) Punctuation
-    { Punctuation
-    NEWLINE Newline
-    float32 Keyword
-    a Identifier
-    = Punctuation
-    1.0f Number
-    ; Punctuation
-    NEWLINE Newline
-    int Keyword
-    hex Identifier
-    = Punctuation
-    0x1f Number
-    ; Punctuation
-    NEWLINE Newline
-    } Punctuation
-    NEWLINE Newline
-    NEWLINE Newline
-    EOF Non-Source
-*/

@@ -1,0 +1,5 @@
+[stdout]
+[stderr]
+Error.0018: Embedded NUL found at tests/chasm/embedded_nul.cm:1:7
+[exitcode]
+4

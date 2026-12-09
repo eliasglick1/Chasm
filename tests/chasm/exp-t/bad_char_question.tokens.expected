@@ -1,0 +1,6 @@
+[stdout]
+Identifier: x - 1:1 (1)
+[stderr]
+Error.0017: Found bad character `?` at tests/chasm/bad_char_question.cm:1:3
+[exitcode]
+4

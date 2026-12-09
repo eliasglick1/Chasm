@@ -1,0 +1,11 @@
+[stdout]
+Identifier: x - 1:1 (1)
+Newline: \n - 1:16 (1)
+Identifier: y - 2:14 (1)
+Newline: \n - 2:16 (1)
+Newline: \n - 3:2 (1)
+Non-Source:  - 4:1 (0)
+Chasm compilation completed successfully (exited with code 0)
+[stderr]
+[exitcode]
+0

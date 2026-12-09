@@ -12,30 +12,3 @@ a //b
 // CRLF line
 // EOF line
 
-/*
-    Expected output:
-    NEWLINE Newline
-    NEWLINE Newline
-    a Identifier
-    b Identifier
-    NEWLINE Newline
-    tok Identifier
-    NEWLINE Newline
-    * Punctuation
-    / Punctuation
-    NEWLINE Newline
-    a Identifier
-    / Punctuation
-    b Identifier
-    NEWLINE Newline
-    a Identifier
-    /= Punctuation
-    b Identifier
-    NEWLINE Newline
-    a Identifier
-    NEWLINE Newline
-    NEWLINE Newline
-    NEWLINE Newline
-    NEWLINE Newline
-    EOF Non-Source
-*/

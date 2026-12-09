@@ -1,0 +1,7 @@
+[stdout]
+Identifier: x - 1:1 (1)
+Newline: \n - 1:9 (1)
+[stderr]
+Error.0000: unterminated block comment at tests/chasm/unclosed_comment_after_closed.cm:2:13
+[exitcode]
+4

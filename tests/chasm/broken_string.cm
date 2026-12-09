@@ -4,18 +4,3 @@ define ^int main() {
     int b = 2;
 }
 
-/*
-    Expected output:
-    define Keyword
-    ^ Punctuation
-    int Keyword
-    main Identifier
-    ( Punctuation
-    ) Punctuation
-    { Punctuation
-    NEWLINE Newline
-    var Keyword
-    str Identifier
-    = Punctuation
-    Error.0016
-*/

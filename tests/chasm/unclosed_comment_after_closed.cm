@@ -1,7 +1,3 @@
 x  // c
    /* y */  /* z
 
-// Expected output:
-// x Identifier
-// NEWLINE Newline
-// Error.0000

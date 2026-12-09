@@ -2,21 +2,3 @@
 #get io
 x # y
 
-/*
-    Expected output:
-    ^^ Punctuation
-    ( Punctuation
-    hashForDoubleCaretDef Identifier
-    ) Punctuation
-    NEWLINE Newline
-    # Punctuation
-    get Keyword
-    io Identifier
-    NEWLINE Newline
-    x Identifier
-    # Punctuation
-    y Identifier
-    NEWLINE Newline
-    NEWLINE Newline
-    EOF Non-Source
-*/

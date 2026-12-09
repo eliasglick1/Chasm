@@ -5,35 +5,3 @@ define ^int main() {
     return 0;
 }
 
-/*
-    Expected output:
-    ^^ Punctuation
-    get Keyword
-    io Identifier
-    NEWLINE Newline
-    NEWLINE Newline
-    define Keyword
-    ^ Punctuation
-    int Keyword
-    main Identifier
-    ( Punctuation
-    ) Punctuation
-    { Punctuation
-    NEWLINE Newline
-    io Identifier
-    . Punctuation
-    println Identifier
-    ( Punctuation
-    "Hello, Chasm!" String
-    ) Punctuation
-    ; Punctuation
-    NEWLINE Newline
-    return Keyword
-    0 Number
-    ; Punctuation
-    NEWLINE Newline
-    } Punctuation
-    NEWLINE Newline
-    NEWLINE Newline
-    EOF Non-Source
-*/

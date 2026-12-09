@@ -1,0 +1,16 @@
+[stdout]
+Keyword: define (DEFINE) - 1:1 (6)
+Punctuation: ^ - 1:8 (1)
+Keyword: int (INT) - 1:9 (3)
+Identifier: main - 1:13 (4)
+Punctuation: ( - 1:17 (1)
+Punctuation: ) - 1:18 (1)
+Punctuation: { - 1:20 (1)
+Newline: \n - 1:22 (1)
+Keyword: var (VAR) - 2:5 (3)
+Identifier: str - 2:9 (3)
+Punctuation: = - 2:13 (1)
+[stderr]
+Error.0016: String unterminated at tests/chasm/broken_string.cm:2:15
+[exitcode]
+4
