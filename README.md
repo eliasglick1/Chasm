@@ -150,6 +150,14 @@ tests/
 
 Each `.cm` test file in `tests/chasm/*` has a mirror expected output file in `tests/chasm/exp-t/*.tokens.expected` containing the token output, error output, and exit code.
 
+The test runner can be used with this `make` target:
+
+```
+make test
+```
+
+This runs `make test-tokens`, which tests token output of each test file.
+
 ## Specification
 
 See [`docs/chasm_spec.md`](./docs/chasm_spec.md).
@@ -158,7 +166,7 @@ See [the wiki](https://github.com/eliasglick1/Chasm/wiki) for error codes, keywo
 
 ## AI Assistance
 
-Chasm and `cmc` are my own project. I designed the language, and I write the compiler's source code myself. I use Claude (Anthropic) as a coach and code reviewer, just like I'd use a tutor. It explains concepts, suggests approaches and trade-offs, points out bugs and edge cases, and helps me debug. I hand-write and understand every line of `cmc`. Claude also helped with documentation besides compiler code. It helped draft and proofread this README, the [Chasm specification](./docs/chasm_spec.md), and some test `.cm` files and their expected output blocks found in the [`tests`](./tests) directory. I prefer to generally not use AI for code, but it is very helpful as a tool for a hobby project like this, being the one developer working on it.
+Chasm and `cmc` are my own project. I designed the language, and I write the compiler's source code myself. I use Claude (Anthropic) as a coach and code reviewer, just like I'd use a tutor. It explains concepts, suggests approaches and trade-offs, points out bugs and edge cases, and helps me debug. I hand-write and understand every line of `cmc`. Claude also helped with documentation besides compiler code. It helped draft and proofread this README, the [Chasm specification](./docs/chasm_spec.md), and test `.cm` files with their expected output files found in the [`tests`](./tests) directory. I prefer to generally not use AI for code, but it is very helpful as a tool for a hobby project like this, being the one developer working on it.
 
 ## License
 
