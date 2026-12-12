@@ -148,7 +148,7 @@ tests/
 
 ## Tests
 
-Each `.cm` test file in `tests/chasm/*` ends with a `/* Expected output: */` block for token output. Each line is formatted with `text Kind`. There is not yet an automated runner for these tests, so they must be run manually with the `cmc` compiler.
+Each `.cm` test file in `tests/chasm/*` has a mirror expected output file in `tests/chasm/exp-t/*.tokens.expected` containing the token output, error output, and exit code.
 
 ## Specification
 
