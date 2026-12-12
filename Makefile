@@ -2,9 +2,14 @@
 # there too. Keep C:\msys64\usr\bin on PATH (sh.exe lives there).
 
 SOURCE_DIR = src
+TEST_DIR = tests/chasm
 SOURCES = $(wildcard $(SOURCE_DIR)/*.c)
 HEADERS = $(wildcard $(SOURCE_DIR)/*.h)
 USE_WERROR = 1
+
+# Test files
+# Token tests
+TEST_TOKENS_SOURCE = src/tests/test_tokens.c
 
 ifeq ($(OS),Windows_NT)
     EXE_EXT = .exe
@@ -34,7 +39,12 @@ CFLAGS_DEBUG = $(CFLAGS_STRICT) -O0 -ggdb $(SAN_FLAGS)
 
 EXECUTABLE_NAME = cmc$(EXE_EXT)
 
-.PHONY: check debug release compile_headers compile-lexer_h clean clean-gch clean-exe
+# Test file exes
+TEST_TOKEN_EXE = test_tokens$(EXE_EXT)
+
+TEST_FILES = $(wildcard $(TEST_DIR)/*.cm)
+
+.PHONY: check debug release compile_headers compile-lexer_h clean clean-gch clean-exe test test-tokens
 
 # Default goal: syntax-check everything. Switch to `debug` once main.c exists.
 check: compile_headers
@@ -86,6 +96,16 @@ clean-gch:
 clean-exe:
 	@echo ""
 	@echo "Cleaning executables..."
-	$(RM) cmc cmc.exe
+	$(RM) cmc cmc.exe test_tokens test_tokens.exe
 	@echo "All executables deleted"
+	@echo ""
+
+test: test-tokens
+
+test-tokens: release
+	@echo ""
+	@echo "========= TESTING TOKEN OUTPUT ========="
+	$(CC) $(CFLAGS) $(CFLAGS_STRICT) $(TEST_TOKENS_SOURCE) -o $(TEST_TOKEN_EXE)
+	@$(TEST_TOKEN_EXE) $(EXECUTABLE_NAME) $(TEST_FILES)
+	@echo "========================================"
 	@echo ""
