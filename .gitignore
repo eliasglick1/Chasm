@@ -1,3 +1,5 @@
 *.gch
 *.exe
 cmc
+test_tokens
+*.out
