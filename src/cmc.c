@@ -10,9 +10,11 @@
 
 #include "lexer.h"
 #include "errors.h"
+#include "vector.h"
 
 #define FTELL_FAIL_VAL -1L
 #define CF_SUCCESS 0
+#define INITIAL_TOKEN_CAP 256
 
 static void getFirstNUL(size_t* r, size_t* c, const char* buf, long fz) {
     const char* p = buf;
@@ -152,21 +154,23 @@ int main(int argc, char* argv[]) {
         buf[fsize] = '\0';
 
         Lexer lexer = createLexer(src, filename);
-        Token t = nextToken(&lexer);
+        TokenVector tv = createTokenVector(INITIAL_TOKEN_CAP);
+        pushTokenVector(&tv, nextToken(&lexer));
         if (tokenFlag) {
-            printToken(&t);
+            printToken(&tv.data[tv.size - 1]);
 
             // Print tokens with --tokens flag
-            while (t.kind != NON_SOURCE) {
-                t = nextToken(&lexer);
-                printToken(&t);
+            while (tv.data[tv.size - 1].kind != NON_SOURCE) {
+                pushTokenVector(&tv, nextToken(&lexer));
+                printToken(&tv.data[tv.size - 1]);
             }
         } else {
-            while (t.kind != NON_SOURCE) {
-                t = nextToken(&lexer);
+            while (tv.data[tv.size - 1].kind != NON_SOURCE) {
+                pushTokenVector(&tv, nextToken(&lexer));
             }
         }
 
+        freeTokenVector(&tv);
         free(buf);
     } else {
         handleExit(USAGEREQ, EMPTY_STR, NO_ROWCOL_GIVEN, 0, EMPTY_STR);
