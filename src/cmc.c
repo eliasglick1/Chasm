@@ -27,9 +27,9 @@ static void getFirstNUL(size_t* r, size_t* c, const char* buf, long fz) {
 int main(int argc, char* argv[]) {
     if (argc > 1) {
         const char* filename = "";
-        unsigned short tokenF = 0;
+        unsigned short tokenFlag = 0;
         for (int i = 1; i < argc; i++) {
-            if (strcmp(argv[i], "--tokens") == 0 || strcmp(argv[i], "-t") == 0) tokenF = 1;
+            if (strcmp(argv[i], "--tokens") == 0 || strcmp(argv[i], "-t") == 0) tokenFlag = 1;
             else if (strcmp(argv[i], "--help") == 0 || strcmp(argv[i], "-h") == 0) handleExit(USAGEREQ, EMPTY_STR, NO_ROWCOL_GIVEN, 0, EMPTY_STR);
             else if (argv[i][0] == '-') handleExit(USAGEREQ, EMPTY_STR, NO_ROWCOL_GIVEN, 0, EMPTY_STR);
             else filename = argv[i];
@@ -153,7 +153,7 @@ int main(int argc, char* argv[]) {
 
         Lexer lexer = createLexer(src, filename);
         Token t = nextToken(&lexer);
-        if (tokenF) {
+        if (tokenFlag) {
             printToken(&t);
 
             // Print tokens with --tokens flag
