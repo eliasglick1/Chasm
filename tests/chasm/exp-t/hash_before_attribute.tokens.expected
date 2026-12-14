@@ -1,0 +1,13 @@
+[stdout]
+Punctuation: # - 1:1 (1)
+Keyword: get (GET) - 1:2 (3)
+Identifier: io - 1:6 (2)
+Newline: \n - 1:9 (1)
+Identifier: x - 2:1 (1)
+Newline: \n - 2:3 (1)
+Newline: \n - 3:2 (1)
+Non-Source:  - 4:1 (0)
+[stderr]
+Error.0019: Hash found with no definition at tests/chasm/hash_before_attribute.cm:1:1
+[exitcode]
+4
