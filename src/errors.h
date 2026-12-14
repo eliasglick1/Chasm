@@ -33,6 +33,7 @@
 #define UNTERMINATED_STRING_ERROR 16
 #define BAD_CHARACTER_ERROR 17
 #define EMBEDDED_NUL_ERROR 18
+#define UNDEFINED_HASH_ERROR 19
 
 // Misc. Definitions for QOL
 #define S_E stderr
