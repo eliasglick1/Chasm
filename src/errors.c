@@ -76,6 +76,7 @@ _Noreturn void handleExit(int errorNum, const char* file, size_t row, size_t col
         case EMBEDDED_NUL_ERROR:
             fprintf(S_E, "Embedded NUL found at %s:%zu:%zu\n", file, row, col);
             exit(EXIT_COMPILER_ERROR);
+        // TODO: Update to "Found `#` before `^^(hashForDoubleCaretDef)` at %s:%zu:%zu\n"
         case UNDEFINED_HASH_ERROR:
             fprintf(S_E, "Hash found with no definition at %s:%zu:%zu\n", file, row, col);
             exit(EXIT_COMPILER_ERROR);
