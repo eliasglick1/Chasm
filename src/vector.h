@@ -8,6 +8,8 @@
 
 #include "lexer.h"
 
+#define INITIAL_TOKEN_CAP 256
+
 typedef struct {
     Token* data;
     size_t size;

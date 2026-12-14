@@ -11,10 +11,10 @@
 #include "lexer.h"
 #include "errors.h"
 #include "vector.h"
+#include "directives.h"
 
 #define FTELL_FAIL_VAL -1L
 #define CF_SUCCESS 0
-#define INITIAL_TOKEN_CAP 256
 
 static void getFirstNUL(size_t* r, size_t* c, const char* buf, long fz) {
     const char* p = buf;
@@ -154,23 +154,27 @@ int main(int argc, char* argv[]) {
         buf[fsize] = '\0';
 
         Lexer lexer = createLexer(src, filename);
-        TokenVector tv = createTokenVector(INITIAL_TOKEN_CAP);
-        pushTokenVector(&tv, nextToken(&lexer));
+        TokenVector tokens = createTokenVector(INITIAL_TOKEN_CAP);
+        pushTokenVector(&tokens, nextToken(&lexer));
         if (tokenFlag) {
-            printToken(&tv.data[tv.size - 1]);
+            printToken(&tokens.data[tokens.size - 1]);
 
             // Print tokens with --tokens flag
-            while (tv.data[tv.size - 1].kind != NON_SOURCE) {
-                pushTokenVector(&tv, nextToken(&lexer));
-                printToken(&tv.data[tv.size - 1]);
+            while (tokens.data[tokens.size - 1].kind != NON_SOURCE) {
+                pushTokenVector(&tokens, nextToken(&lexer));
+                printToken(&tokens.data[tokens.size - 1]);
             }
         } else {
-            while (tv.data[tv.size - 1].kind != NON_SOURCE) {
-                pushTokenVector(&tv, nextToken(&lexer));
+            while (tokens.data[tokens.size - 1].kind != NON_SOURCE) {
+                pushTokenVector(&tokens, nextToken(&lexer));
             }
         }
 
-        freeTokenVector(&tv);
+        // Check for ^^(hashForDoubleCaretDef) undefined #s
+        TokenVector hashValidatedTokens = checkUndefinedHash(&tokens, lexer.file);
+
+        freeTokenVector(&tokens);
+        freeTokenVector(&hashValidatedTokens);
         free(buf);
     } else {
         handleExit(USAGEREQ, EMPTY_STR, NO_ROWCOL_GIVEN, 0, EMPTY_STR);
