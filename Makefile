@@ -44,9 +44,9 @@ TEST_TOKEN_EXE = test_tokens$(EXE_EXT)
 
 TEST_FILES = $(wildcard $(TEST_DIR)/*.cm)
 
-.PHONY: check debug release compile_headers compile-lexer_h clean clean-gch clean-exe test test-tokens
+.PHONY: check debug release compile_headers check-headers clean clean-gch clean-exe test test-tokens
 
-# Default goal: syntax-check everything. Switch to `debug` once main.c exists.
+# Default goal: syntax-check everything.
 check: compile_headers
 	@echo ""
 	@echo "--------------------------------"
@@ -73,9 +73,9 @@ release: $(SOURCES) $(HEADERS)
 	@echo ""
 	$(CC) $(CFLAGS) $(CFLAGS_RELEASE) $(SOURCES) -o $(EXECUTABLE_NAME)
 
-compile_headers: compile-lexer_h
+compile_headers: check-headers
 
-compile-lexer_h: $(HEADERS)
+check-headers: $(HEADERS)
 	@echo ""
 	@echo "--------------------------------"
 	@echo "Checking syntax for:" 
