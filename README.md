@@ -178,7 +178,7 @@ See [the wiki](https://github.com/eliasglick1/Chasm/wiki) for error codes, keywo
 
 ## AI Assistance
 
-Chasm and `cmc` are my own project. I designed the language, and I write the compiler's source code myself. I use Claude (Anthropic) as a coach and code reviewer, just like I'd use a tutor. It explains concepts, suggests approaches and trade-offs, points out bugs and edge cases, and helps me debug. I hand-write and understand every line of `cmc`. Claude also helped with documentation besides compiler code. It helped draft and proofread this README, the [Chasm specification](./docs/chasm_spec.md), and test `.cm` files with their expected output files found in the [`tests`](./tests) directory. I prefer to generally not use AI for code, but it is very helpful as a tool for a hobby project like this, being the one developer working on it.
+Chasm and `cmc` are my own project. I designed the language, and I write the compiler's source code myself. I use Claude (Anthropic) as a coach and code reviewer, just like I'd use a tutor. It explains concepts, suggests approaches and trade-offs, points out bugs and edge cases, and helps me debug. I hand-write and understand every line of `cmc`. Claude also helped with documentation besides compiler code. It helped draft and proofread this README, the [Chasm specification](./docs/chasm_spec.md), and test `.cm` files with their expected output files found in the [`tests`](./tests) directory, and generated some data tables. I prefer to generally not use AI for code, but it is very helpful as a tool for a hobby project like this, being the one developer working on it.
 
 ## License
 
