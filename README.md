@@ -125,21 +125,33 @@ The file that is to be run by `cmc`.
 ## Project Structure
 
 ```
+.github/
+    ...
 docs/
     chasm_spec.md
 src/
+    tests/
+        test_tokens.c
+    ast.c
+    ast.h
     cmc.c
+    directives.c
+    directives.h
     errors.c
     errors.h
     keywords.c
     lexer.c
     lexer.h
+    punctuation.c
+    vector.c
+    vector.h
 tests/
     chasm/
         exp-t/
             *.tokens.expected
         *.cm
 ./
+    .gitattributes
     .gitignore
     LICENSE
     Makefile
