@@ -9,6 +9,7 @@
 #include <stdlib.h>
 
 #define KEYWORD_COUNT 70
+#define PUNCTUATION_COUNT 46
 
 typedef enum {
     IDENTIFIER,      // Letters, digits, and _, not starting with a digit, case-sensitive
@@ -196,6 +197,17 @@ typedef struct {
 // Defined in keywords.c
 extern const Keyword KEYWORD_LIST[KEYWORD_COUNT];
 extern const char* KEYWORD_ENUM_CONVERSION_TABLE[KEYWORD_COUNT];
+
+// Stores a punctuation token for the below punctuation storage
+typedef struct {
+    const char* text;
+    size_t length;
+    PunctuationKind pc;
+} Punctuation;
+
+// Defined in punctuation.c
+extern const Punctuation PUNCTUATION_LIST[PUNCTUATION_COUNT];
+extern const char* PUNCTUATION_ENUM_CONVERSION_TABLE[PUNCTUATION_COUNT];
 
 typedef struct {
     TokenKind kind;         // Token type
