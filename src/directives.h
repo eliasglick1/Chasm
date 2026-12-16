@@ -8,6 +8,6 @@
 
 #include "vector.h"
 
-TokenVector checkUndefinedHash(TokenVector* tv, const char* filename);
+TokenVector runDirectivePass(TokenVector* tv, const char* filename);
 
 #endif

@@ -6,12 +6,11 @@
 #include <string.h>
 
 #include "directives.h"
-#include "lexer.h"
 #include "errors.h"
 
 #define HASH_DEF_IDENTIFIER_LENGTH 21
 
-TokenVector checkUndefinedHash(TokenVector* tv, const char* filename) {
+TokenVector runDirectivePass(TokenVector* tv, const char* filename) {
     TokenVector ntv = createTokenVector(INITIAL_TOKEN_CAP);
     unsigned short hashFlag = 0;
 
@@ -22,7 +21,6 @@ TokenVector checkUndefinedHash(TokenVector* tv, const char* filename) {
             handleExit(UNDEFINED_HASH_ERROR, filename, current.row, current.col, 0, EMPTY_STR);
         } else if (hashFlag && current.kind == PUNCTUATION && current.typeValue.pc == PC_HASHDIRECTIVE) {
             current.typeValue.pc = PC_DIRECTIVE;
-            pushTokenVector(&ntv, current);
         } else if (current.kind == PUNCTUATION && current.typeValue.pc == PC_DIRECTIVE) {
             if (tv->size > i + 3) {
                 if (tv->data[i + 1].kind == PUNCTUATION &&
@@ -38,11 +36,9 @@ TokenVector checkUndefinedHash(TokenVector* tv, const char* filename) {
                     }
                 }
             }
-
-            pushTokenVector(&ntv, current);
-        } else {
-            pushTokenVector(&ntv, current);
         }
+
+        pushTokenVector(&ntv, current);
     }
 
     return ntv;

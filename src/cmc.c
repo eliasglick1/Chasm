@@ -156,25 +156,19 @@ int main(int argc, char* argv[]) {
         Lexer lexer = createLexer(src, filename);
         TokenVector tokens = createTokenVector(INITIAL_TOKEN_CAP);
         pushTokenVector(&tokens, nextToken(&lexer));
-        if (tokenFlag) {
-            printToken(&tokens.data[tokens.size - 1]);
-
-            // Print tokens with --tokens flag
-            while (tokens.data[tokens.size - 1].kind != NON_SOURCE) {
-                pushTokenVector(&tokens, nextToken(&lexer));
-                printToken(&tokens.data[tokens.size - 1]);
-            }
-        } else {
-            while (tokens.data[tokens.size - 1].kind != NON_SOURCE) {
-                pushTokenVector(&tokens, nextToken(&lexer));
-            }
+        
+        // Print tokens with --tokens flag
+        if (tokenFlag) printToken(&tokens.data[tokens.size - 1]);
+        while (tokens.data[tokens.size - 1].kind != NON_SOURCE) {
+            pushTokenVector(&tokens, nextToken(&lexer));
+            if (tokenFlag) printToken(&tokens.data[tokens.size - 1]);
         }
 
-        // Check for ^^(hashForDoubleCaretDef) undefined #s
-        TokenVector hashValidatedTokens = checkUndefinedHash(&tokens, lexer.file);
+        // Check for directives
+        TokenVector directivesVerifedTokens = runDirectivePass(&tokens, lexer.file);
 
         freeTokenVector(&tokens);
-        freeTokenVector(&hashValidatedTokens);
+        freeTokenVector(&directivesVerifedTokens);
         free(buf);
     } else {
         handleExit(USAGEREQ, EMPTY_STR, NO_ROWCOL_GIVEN, 0, EMPTY_STR);
