@@ -37,16 +37,16 @@ Example run:
 ```
 --------------------------------
 Checking syntax for:
-src/errors.h src/lexer.h
+src/*.h
 --------------------------------
-gcc -Wall -Wextra -std=c11 -Wshadow -Wformat=2 -Wundef -Werror -fsyntax-only src/errors.h src/lexer.h
+gcc -Wall -Wextra -std=c11 -Wshadow -Wformat=2 -Wundef -Werror -fsyntax-only src/*.h
 
 
 --------------------------------
 Checking syntax for:
-src/cmc.c src/errors.c src/keywords.c src/lexer.c
+src/*.c
 --------------------------------
-gcc -Wall -Wextra -std=c11 -Wshadow -Wformat=2 -Wundef -Werror -fsyntax-only src/cmc.c src/errors.c src/keywords.c src/lexer.c
+gcc -Wall -Wextra -std=c11 -Wshadow -Wformat=2 -Wundef -Werror -fsyntax-only src/*.c
 Syntax check completed
 ```
 
@@ -60,7 +60,7 @@ Example run:
 Compiling executable (debug)
 --------------------------------
 
-gcc -Wall -Wextra -std=c11 -Wshadow -Wformat=2 -Wundef -Werror -O0 -ggdb  src/cmc.c src/errors.c src/keywords.c src/lexer.c -o cmc.exe
+gcc -Wall -Wextra -std=c11 -Wshadow -Wformat=2 -Wundef -Werror -O0 -ggdb  src/*.c -o cmc.exe
 ```
 
 ### Release Build
@@ -73,7 +73,7 @@ Example run:
 Compiling executable (release)
 --------------------------------
 
-gcc -Wall -Wextra -std=c11 -O2 src/cmc.c src/errors.c src/keywords.c src/lexer.c -o cmc.exe
+gcc -Wall -Wextra -std=c11 -O2 src/*.c -o cmc.exe
 ```
 
 ### Clean
