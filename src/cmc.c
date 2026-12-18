@@ -9,6 +9,8 @@
 #include <string.h>
 
 #include "lexer.h"
+#include "parser.h"
+#include "ast.h"
 #include "errors.h"
 #include "vector.h"
 #include "directives.h"
@@ -29,9 +31,10 @@ static void getFirstNUL(size_t* r, size_t* c, const char* buf, long fz) {
 int main(int argc, char* argv[]) {
     if (argc > 1) {
         const char* filename = "";
-        unsigned short tokenFlag = 0;
+        unsigned short tokenFlag = 0, astFlag = 0;
         for (int i = 1; i < argc; i++) {
             if (strcmp(argv[i], "--tokens") == 0 || strcmp(argv[i], "-t") == 0) tokenFlag = 1;
+            else if (strcmp(argv[i], "--ast") == 0 || strcmp(argv[i], "-p") == 0) astFlag = 1;
             else if (strcmp(argv[i], "--help") == 0 || strcmp(argv[i], "-h") == 0) handleExit(USAGEREQ, EMPTY_STR, NO_ROWCOL_GIVEN, 0, EMPTY_STR);
             else if (argv[i][0] == '-') handleExit(USAGEREQ, EMPTY_STR, NO_ROWCOL_GIVEN, 0, EMPTY_STR);
             else filename = argv[i];
@@ -165,10 +168,19 @@ int main(int argc, char* argv[]) {
         }
 
         // Check for directives
-        TokenVector directivesVerifedTokens = runDirectivePass(&tokens, lexer.file);
+        TokenVector directivesVerifiedTokens = runDirectivePass(&tokens, lexer.file);
 
         freeTokenVector(&tokens);
-        freeTokenVector(&directivesVerifedTokens);
+
+        ASTExpressionNode* ast = NULL;
+        if (astFlag) {
+            Parser parser = createParser(&directivesVerifiedTokens, filename);
+            ast = parseExpression(&parser, 0);
+            printAST(ast, 0);
+        }
+
+        freeTokenVector(&directivesVerifiedTokens);
+        if (ast) freeASTExpressionNodeTree(&ast);
         free(buf);
     } else {
         handleExit(USAGEREQ, EMPTY_STR, NO_ROWCOL_GIVEN, 0, EMPTY_STR);
