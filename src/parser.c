@@ -8,6 +8,15 @@
 #include "errors.h"
 #include "lexer.h"
 
+static void handleReport(Parser* p, const char* expected, const Token* t) {
+    if (t->kind == NON_SOURCE)
+        fprintf(S_E, "Error.%04d: Expected %s, found `%s` at %s:%zu:%zu\n", SYNTAX_ERROR, expected, "EOF", p->file, t->row, t->col);
+    else 
+        fprintf(S_E, "Error.%04d: Expected %s, found `%.*s` at %s:%zu:%zu\n", SYNTAX_ERROR, expected, (int)(t->length), t->text, p->file, t->row, t->col);
+    p->errorCount++;
+    return;
+}
+
 static const Token* advance(Parser* p) {
     while (p->tv->data[p->pos].kind == NEWLINE) p->pos++;
     if (p->pos < p->tv->size - 1) {
@@ -80,7 +89,7 @@ static unsigned int precedenceEvaluator(const Token* t) {
 }
 
 Parser createParser(TokenVector* tv, const char* file) {
-    Parser p = { tv, 0, file };
+    Parser p = { tv, 0, file, 0 };
     return p;
 }
 
@@ -92,8 +101,8 @@ ASTExpressionNode* parseExpression(Parser* p, unsigned int minPrecedence) {
     } else if (t->kind == IDENTIFIER) {
         firstOperand = newIdentifierASTExpressionNode(t->text, t->length, t->row, t->col);
     } else {
-        // TODO - Currently a placeholder
-        exit(EXIT_COMPILER_ERROR);
+        handleReport(p, "an operand", t);
+        return NULL;
     }
 
     const Token* nt = peek(p);
@@ -101,6 +110,10 @@ ASTExpressionNode* parseExpression(Parser* p, unsigned int minPrecedence) {
     while (precNt > minPrecedence) {
         t = advance(p);
         ASTExpressionNode* secondOperand = parseExpression(p, precedenceEvaluator(t));
+        if (!secondOperand) {
+            freeASTExpressionNodeTree(&firstOperand);
+            return NULL;
+        }
         firstOperand = newOperatorASTExpressionNode(nt->typeValue.pc, firstOperand, secondOperand, nt->row, nt->col);
         nt = peek(p);
         precNt = precedenceEvaluator(nt);

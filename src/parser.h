@@ -13,6 +13,7 @@ typedef struct {
     TokenVector* tv;
     size_t pos;
     const char* file;
+    unsigned int errorCount;
 } Parser;
 
 Parser createParser(TokenVector* tv, const char* file);
