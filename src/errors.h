@@ -13,6 +13,8 @@
 #define SUCCESS -1
 #define USAGEREQ -2
 
+#define FAILED_COMPILATION_EXIT -3
+
 // Error Numbers
 #define UNTERMINATED_BLOCK_COMMENT_ERROR 0
 #define BAD_FILE_DESCRIPTOR_ERROR 1
@@ -34,6 +36,7 @@
 #define BAD_CHARACTER_ERROR 17
 #define EMBEDDED_NUL_ERROR 18
 #define UNDEFINED_HASH_ERROR 19
+#define SYNTAX_ERROR 20
 
 // Misc. Definitions for QOL
 #define S_E stderr

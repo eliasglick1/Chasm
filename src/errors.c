@@ -13,13 +13,16 @@
 _Noreturn void handleExit(int errorNum, const char* file, size_t row, size_t col, int savedErrno, const char* extra) {
     errno = savedErrno;
 
-    if (errorNum != SUCCESS && errorNum != USAGEREQ) {
+    if (errorNum != SUCCESS && errorNum != USAGEREQ && errorNum != FAILED_COMPILATION_EXIT) {
         fprintf(S_E, "Error.%04d: ", errorNum);
     }
     switch (errorNum) {
         case SUCCESS:
             fprintf(S_O, "Chasm compilation completed successfully (exited with code 0)\n");
             exit(COMPILED_SUCCESSFULLY);
+        case FAILED_COMPILATION_EXIT:
+            fprintf(S_E, "Chasm compilation failed with %s error(s) (exited with code 4)\n", extra);
+            exit(EXIT_COMPILER_ERROR);
             
         case UNTERMINATED_BLOCK_COMMENT_ERROR:
             fprintf(S_E, "Unterminated block comment at %s:%zu:%zu\n", file, row, col);
