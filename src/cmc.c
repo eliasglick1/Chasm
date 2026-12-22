@@ -17,6 +17,7 @@
 
 #define FTELL_FAIL_VAL -1L
 #define CF_SUCCESS 0
+#define UNSIGNED_INT_STRING_MAX 11
 
 static void getFirstNUL(size_t* r, size_t* c, const char* buf, long fz) {
     const char* p = buf;
@@ -176,7 +177,13 @@ int main(int argc, char* argv[]) {
         if (astFlag) {
             Parser parser = createParser(&directivesVerifiedTokens, filename);
             ast = parseExpression(&parser, 0);
-            printAST(ast, 0);
+            if (ast && parser.errorCount == 0) {
+                printAST(ast, 0);
+            } else {
+                char errorCountStr[UNSIGNED_INT_STRING_MAX];
+                snprintf(errorCountStr, sizeof(errorCountStr), "%u", parser.errorCount);
+                handleExit(FAILED_COMPILATION_EXIT, parser.file, NO_ROWCOL_GIVEN, 0, errorCountStr);
+            }
         }
 
         freeTokenVector(&directivesVerifiedTokens);
