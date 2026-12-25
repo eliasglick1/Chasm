@@ -75,6 +75,8 @@ ASTExpressionNode* newIdentifierASTExpressionNode(
 }
 
 void freeASTExpressionNodeTree(ASTExpressionNode** head) {
+	if (*head == NULL) return;
+
 	if ((*head)->kind == AST_OPERATOR) {
 		freeASTExpressionNodeTree(&(*head)->value.op.leftChild);
 		freeASTExpressionNodeTree(&(*head)->value.op.rightChild);
