@@ -16,6 +16,8 @@ typedef struct {
     unsigned int errorCount;
 } Parser;
 
+ASTExpressionNode* parseFile(Parser* p);
+
 Parser createParser(TokenVector* tv, const char* file);
 
 ASTExpressionNode* parseExpression(Parser* p, unsigned int minPrecedence);

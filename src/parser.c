@@ -121,3 +121,10 @@ ASTExpressionNode* parseExpression(Parser* p, unsigned int minPrecedence) {
 
     return firstOperand;
 }
+
+ASTExpressionNode* parseFile(Parser* p) {
+    ASTExpressionNode* head = parseExpression(p, 0);
+    const Token* t = peek(p);
+    if (t->kind != NON_SOURCE) handleReport(p, "end of expression", t);
+    return head;
+}
