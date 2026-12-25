@@ -176,18 +176,20 @@ int main(int argc, char* argv[]) {
         ASTExpressionNode* ast = NULL;
         if (astFlag) {
             Parser parser = createParser(&directivesVerifiedTokens, filename);
-            ast = parseExpression(&parser, 0);
+            ast = parseFile(&parser);
             if (ast && parser.errorCount == 0) {
                 printAST(ast, 0);
             } else {
                 char errorCountStr[UNSIGNED_INT_STRING_MAX];
                 snprintf(errorCountStr, sizeof(errorCountStr), "%u", parser.errorCount);
+                freeASTExpressionNodeTree(&ast);
+                free(buf);
                 handleExit(FAILED_COMPILATION_EXIT, parser.file, NO_ROWCOL_GIVEN, 0, errorCountStr);
             }
         }
 
         freeTokenVector(&directivesVerifiedTokens);
-        if (ast) freeASTExpressionNodeTree(&ast);
+        freeASTExpressionNodeTree(&ast);
         free(buf);
     } else {
         handleExit(USAGEREQ, EMPTY_STR, NO_ROWCOL_GIVEN, 0, EMPTY_STR);
